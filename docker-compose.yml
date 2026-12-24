@@ -1,0 +1,9 @@
+services:
+  briogent:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]   # put a reverse proxy with HTTPS in front (see README)
+    env_file: .env
+    volumes: ["briogent-data:/data"]  # only used when DATABASE_URL is empty (SQLite)
+volumes:
+  briogent-data:

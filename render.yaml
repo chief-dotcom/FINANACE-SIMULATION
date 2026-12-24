@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: briogent
+    runtime: docker
+    plan: free            # change to "starter" for real use: free services sleep when idle
+    healthCheckPath: /api/health
+    envVars:
+      - key: BRIOGENT_SECRET_KEY
+        generateValue: true
+      - key: BRIOGENT_ENV
+        value: production
+      - key: MPESA_CALLBACK_SECRET
+        generateValue: true     # only used if you register the callback address with Safaricom
+      - key: DATABASE_URL
+        sync: false             # Render will ask you to paste your Supabase connection string
+      # Optional, add later under Environment: BRIOGENT_BASE_URL, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM (see README)
